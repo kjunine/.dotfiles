@@ -11,6 +11,8 @@ brew_install neovim
 # https://docs.astronvim.com/
 mkdir -p ~/.config
 [ -d ~/.config/nvim ] || git clone --depth 1 https://github.com/AstroNvim/template ~/.config/nvim
+mkdir -p ~/.config/nvim/lua/plugins
+cp "${DOTFILES_DIR}/common/nvim/lua/plugins/"*.lua ~/.config/nvim/lua/plugins/
 
 append_if_missing '# vim' ~/.zshrc
 append_if_missing 'export EDITOR=nvim' ~/.zshrc
