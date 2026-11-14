@@ -56,6 +56,14 @@ new_workspace = ["prefix+shift+s", "prefix+shift+n"]
 rename_workspace = ["prefix+$", "prefix+shift+w"]
 close_workspace = ["prefix+shift+q", "prefix+shift+d"]
 
+# --- 워크스페이스 이동: prefix+( ) (tmux 세션 이동), Shift+↑/↓ (prefix 없이) ---
+previous_workspace = ["prefix+(", "shift+up"]
+next_workspace = ["prefix+)", "shift+down"]
+
+# --- 에이전트 이동: prefix+Tab / prefix+Shift+Tab, Alt+↑/↓ (prefix 없이) ---
+previous_agent = ["prefix+shift+tab", "alt+up"]
+next_agent = ["prefix+tab", "alt+down"]
+
 # --- Detach: prefix+d (tmux) ---
 detach = "prefix+d"
 
