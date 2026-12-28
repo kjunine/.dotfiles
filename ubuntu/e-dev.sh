@@ -29,14 +29,18 @@ append_if_missing '[ -s "$(brew --prefix)/opt/nvm/nvm.sh" ] && \. "$(brew --pref
 append_if_missing '[ -s "$(brew --prefix)/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$(brew --prefix)/opt/nvm/etc/bash_completion.d/nvm"' ~/.zshrc
 
 mkdir -p ~/.nvm
+# nvm은 셸 함수이고 스크립트는 .zshrc를 읽지 않으므로 직접 로드
+export NVM_DIR="$HOME/.nvm"
+. "$(brew --prefix)/opt/nvm/nvm.sh" --no-use
 nvm ls-remote
-nvm install lts/*
-nvm alias default lts/*
+nvm install 'lts/*'
+nvm alias default 'lts/*'
 nvm use default
 nvm ls
 
 npm install -g npm
-corepack enable pnpm
+# Node 25+에는 corepack이 포함되지 않으므로 npm으로 설치
+npm install -g pnpm
 
 # Docker
 # https://docs.docker.com/desktop/wsl/
