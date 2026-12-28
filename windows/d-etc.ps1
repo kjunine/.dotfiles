@@ -51,5 +51,9 @@ winget install --id lsd-rs.lsd
 winget install yq
 # https://jqlang.github.io/jq/download/
 winget install jqlang.jq
+# https://github.com/aristocratos/btop4win (Windows용 btop)
+winget install --id aristocratos.btop4win
+# https://github.com/nicolargo/glances
+# winget 패키지가 없으므로 e-dev.ps1로 Python 설치 후 수동 설치: pip install glances
 
 # need more details

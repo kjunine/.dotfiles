@@ -85,3 +85,7 @@ brew_install dust
 brew_install duf
 # https://github.com/ClementTsang/bottom
 brew_install bottom
+# https://github.com/aristocratos/btop
+brew_install btop
+# https://github.com/nicolargo/glances
+brew_install glances
