@@ -5,6 +5,8 @@ source "${DOTFILES_DIR}/common/helpers.sh"
 
 # https://github.com/pyenv/pyenv-installer
 brew_install pyenv
+# Python 3.12는 OpenSSL 4로 빌드되지 않으므로 openssl@3 필요 (pyenv가 자동으로 찾아 사용)
+brew_install openssl@3
 
 append_if_missing '# pyenv' ~/.zshrc
 append_if_missing 'export PYENV_ROOT="$HOME/.pyenv"' ~/.zshrc
@@ -12,7 +14,7 @@ append_if_missing 'command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$
 append_if_missing 'eval "$(pyenv init -)"' ~/.zshrc
 
 pyenv install --list | grep '^ *3\.'
-pyenv install 3.12
+pyenv install -s 3.12
 pyenv global 3.12
 pyenv versions
 
