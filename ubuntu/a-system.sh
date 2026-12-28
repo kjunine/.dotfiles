@@ -6,6 +6,10 @@ source "${DOTFILES_DIR}/common/helpers.sh"
 sudo apt update
 sudo apt upgrade
 
+# SSH/herdr 원격 접속 시 클라이언트의 LC_ALL=ko_KR.UTF-8이 전달될 수 있으므로 로케일 생성
+sudo apt-get install -y locales
+sudo locale-gen ko_KR.UTF-8
+
 # https://github.com/settings/keys
 ssh-keygen -t ed25519 -C "d@nielku.com"
 cat ~/.ssh/id_ed25519.pub

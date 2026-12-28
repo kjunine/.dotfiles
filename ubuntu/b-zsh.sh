@@ -12,6 +12,10 @@ chsh -s /home/linuxbrew/.linuxbrew/bin/zsh
 # https://github.com/ohmyzsh/ohmyzsh
 [ -d ~/.oh-my-zsh ] || sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
+# 비로그인 셸(herdr 패널 등)은 ~/.zprofile을 읽지 않으므로 ~/.zshrc에서도 brew를 초기화
+append_if_missing '# homebrew' ~/.zshrc
+append_if_missing 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' ~/.zshrc
+
 # https://starship.rs/
 brew_install starship
 append_if_missing '# starship' ~/.zshrc
